@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e85d75" />
+  <title>Flover Land — gul va buketlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="loginView" class="login-view">
+    <section class="login-card">
+      <div class="brand-mark">F</div>
+      <p class="eyebrow">Flover Land</p>
+      <h1>Go‘zal lahzalar uchun<br><em>eng chiroyli gullar</em></h1>
+      <p class="login-copy">Saytga kirish uchun telefon raqamingizni kiriting.</p>
+      <form id="loginForm" novalidate>
+        <label for="phone">Telefon raqami</label>
+        <div class="phone-field">
+          <span>+998</span>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="9" placeholder="90 123 45 67" autocomplete="tel-national" />
+        </div>
+        <p id="phoneError" class="error" aria-live="polite"></p>
+        <button class="primary-btn" type="submit">Kirish <span>→</span></button>
+      </form>
+      <div class="login-features">
+        <span>🚚 Tez yetkazish</span>
+        <span>💳 Kartadan to‘lov</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="shopView" class="shop-view hidden">
+    <header class="topbar">
+      <a class="logo" href="#"><span>F</span> Flover Land</a>
+      <nav>
+        <a href="#catalog">Katalog</a>
+        <a href="#delivery">Yetkazib berish</a>
+        <a href="#about">Biz haqimizda</a>
+      </nav>
+      <button id="cartButton" class="cart-btn" aria-label="Savatcha">
+        Savatcha <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Rang-barang gullar" />
+        <div class="hero-note"><strong>Sevimli insonga</strong><br>eng go‘zal sovg‘a</div>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Tanlovimiz</p><h2>Eng sara buketlar</h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Gullarni qidiring..." /></div>
+      </div>
+      <div id="filters" class="filters">
+        <button class="active" data-category="Hammasi">Hammasi</button>
+        <button data-category="Romantik">Romantik</button>
+        <button data-category="Bayram">Bayram</button>
+        <button data-category="Sof gullar">Sof gullar</button>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="delivery" class="benefits benefits-bottom">
+      <article><div>🚚</div><h3>Yetkazib berish xizmati</h3><p>Buyurtmangizni qulay vaqtda yetkazib beramiz.</p></article>
+      <article><div>🌷</div><h3>Sifatli va arzon</h3><p>Har bir guldasta sifatli gullardan tayyorlanadi.</p></article>
+      <article class="payment-benefit"><div>💳</div><h3>Qulay to‘lov</h3><p>Plastik karta orqali to‘lash imkoniyati mavjud.</p><div class="payment-brands"><span>Uzcard</span><span>Humo</span><span>Visa</span></div><button id="paymentButton" type="button" class="payment-button">To‘lov qilish</button></article>
+    </section>
+
+    <footer id="about">
+      <div class="logo"><span>F</span> Flover Land</div>
+      <p>Go‘zal kayfiyat va unutilmas sovg‘alar uchun.</p>
+      <p>+998 90 123 45 67</p>
+    </footer>
+  </div>
+
+  <div id="cartModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-label="Savatcha">
+      <button id="closeModal" class="close-btn" aria-label="Yopish">×</button>
+      <p class="eyebrow">Sizning buyurtmangiz</p>
+      <h2>Savatcha</h2>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-total"><span>Jami:</span><strong id="cartTotal">0 so‘m</strong></div>
+      <div class="checkout-form">
+        <label for="customerName">Ismingiz</label>
+        <input id="customerName" type="text" placeholder="Ismingizni kiriting">
+        <label for="customerPhone">Telefon raqamingiz</label>
+        <input id="customerPhone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67">
+        <label for="paymentMethod">To‘lov usuli</label>
+        <select id="paymentMethod">
+          <option value="Naqd pul">Naqd pul</option>
+          <option value="Karta orqali">Karta orqali</option>
+        </select>
+        <label for="paymentAmount">To‘lov summasi</label>
+        <input id="paymentAmount" type="text" inputmode="numeric" placeholder="0 so‘m">
+        <div id="cardFields" class="card-fields hidden">
+          <label for="cardNumber">Karta raqami</label>
+          <input id="cardNumber" type="text" inputmode="numeric" maxlength="16" placeholder="8600 0000 0000 0000">
+        </div>
+        <div class="checkout-art"><img src="assets/nafiz-pushti.jpg" alt="Nafis pushti buket"></div>
+      </div>
+      <button id="checkoutButton" class="primary-btn">Buyurtma berish</button>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Buket savatchaga qo‘shildi</div>
+  <script src="script.js"></script>
+</body>
+</html>
